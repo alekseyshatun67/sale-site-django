@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %} {{ product.title }} {% endblock title %}
+{% block header %} {{ product.title }} {% endblock header %}
+
+{% block content %} 
+    <h2> {{ product.title }} </h2>
+    <div style="display: inline-block; vertical-align: top;">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="" height = "350px">
+        {% else %}
+            <div style="height: 350px; width: 450px; background: #999;">
+                Нет изображения
+            </div>
+        {% endif %}
+    </div>
+    <div>
+        <h3 style="color: red;"> {{ product.price }} </h3>
+        <p><strong>Категория: </strong>{{ product.category.name }}</p>
+        <p> {{ product.description }} </p>
+        <hr>
+        <p>
+            <strong> Продавец: </strong> {{ product.user.name }}  {{ product.user.surname }}
+        </p>
+        <p>
+            <small>
+                Добавлено:  {{ product.created_at|date:"d.m.y H:i" }}
+            </small>
+        </p>
+    </div>
+
+    <hr>
+    <h3> Комментарии</h3>
+    {% if product.comments.all %}
+        {% for comment in product.comments.all %}
+            <div style="border-bottom: 1px solid #555555; padding: 5px 0px;">
+                <strong> {{ comment.user.name }}: </strong> <br>
+                {{ comment.text }} <br>
+                <small> {{ comment.created_at|date:"d.m.y H:i" }} </small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p> Комментариев пока нет</p>
+    {% endif %}
+
+    <form method="post" action="/product/{{ product.id }}/comment/">
+        {% csrf_token %}
+        <textarea name="text" rows="5" style="width:400px;" 
+        placeholder="Ваш комментарий..." required></textarea> <br>
+        <button type="submit"> Отправить </button>
+    </form>
+
+{% endblock content %}

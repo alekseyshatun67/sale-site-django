@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %} Главная {% endblock title %}
+{% block header %} Главная {% endblock header %}
+
+{% block content %} 
+    <h2>Регистрация</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p>Имя: <input type="text" name="name" required></p>
+        <p>Фамилия: <input type="text" name="surname" required></p>
+        <p>Почта: <input type="email" name="email" required></p>
+        <p>Пароль: <input type="password" name="password" required></p>
+        <p>Повторите пароль:<input type="password" name="repeatPassword" required></p>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+{% endblock content %}

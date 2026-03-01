@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> {% block title %} BaseTitle {% endblock title %}</title>
+    <link rel="stylesheet" href="{% static "style.css" %}">
+</head>
+<body>
+    <h2> {% block header %} BaseHeader {% endblock header %}</h2>
+    <div> {% block content %}  {% endblock content %}</div>
+
+    <h4 align="right"> CyberJump 2025</h4>
+</body>
+</html>

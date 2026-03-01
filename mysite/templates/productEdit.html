@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %} Товар {% endblock title %}
+{% block header %} Товар {% endblock header %}
+
+{% block content %} 
+    <h2>Редактировать товар</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <p>Название товара: <input type="text" name="title" value="{{ product.title }}"></p>
+        <p>Описание: <input type="textarea" name="description" value="{{ product.description }}"></p>
+        <p>Цена: <input type="number" name="price" value="{{ product.price }}"></p>
+        {% if product.image %}
+            <img src="{{ product.image.url }}" width="250" alt=""> <br>
+        {% endif %}
+        <p>Новая картинка: <input type="file" name="image"></p>
+        <button type="submit"> Сохранить </button>
+    </form>
+{% endblock content %}

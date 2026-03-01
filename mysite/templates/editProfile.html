@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+{% block title %} Аккаунт {% endblock title %}
+{% block header %} Аккаунт {% endblock header %}
+
+{% block content %} 
+    <h2>Редактировать профиль</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p>Имя: <input type="text" name="name" value="{{ user.name }}"></p>
+        <p>Фамилия: <input type="text" name="surname" value="{{ user.surname }}"></p>
+        <button type="submit"
+        style="padding: 10px; 
+        background-color: rgb(71, 209, 83); width: 150px;
+        border-radius: 10px"> 
+            Сохранить 
+        </button>
+    </form>
+    <br> <br>
+    <hr>
+    <form action="/account/delete/" method="post"
+    onsubmit="return confirm('Вы точно хотите удалить аккаунт?')">
+        {% csrf_token %}
+        <button type="submit" 
+        style="padding: 10px; 
+        background-color: rgb(209, 71, 71); width: 150px;
+        border-radius: 10px;"> 
+            Удалить аккаунт 
+        </button>
+    </form>
+{% endblock content %}

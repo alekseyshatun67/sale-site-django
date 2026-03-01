@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %} Главная {% endblock title %}
+{% block header %} Главная {% endblock header %}
+
+{% block content %} 
+    <h2>Вход</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p>Почта: <input type="email" name="email" required></p>
+        <p>Пароль: <input type="password" name="password" required></p>
+        <button type="submit">Войти</button>
+    </form>
+{% endblock content %}

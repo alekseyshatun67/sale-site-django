@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %} Аккаунт {% endblock title %}
+{% block header %} Аккаунт {% endblock header %}
+
+{% block content %} 
+    <h2>Мой профиль</h2>
+    <p>{{user.name}} {{user.surname}}</p>
+    <a href="/editProfile/"> Редактировать профиль</a>
+    
+    <h2>Мои товари: </h2>
+    <ul>
+        <a href="/product/add/"> Добавить товар</a> <!-- new -->
+        {% for product in products %}
+            <li>
+                <h3>{{ product.title }} - {{ product.price }} </h3>
+                <a href="/product/edit/{{ product.id }}"> Изменить</a>
+                <a href="/product/delete/{{ product.id }}"> Удалить</a>
+            </li>
+        {% empty %}
+            <li>Товаров нет</li>
+        {% endfor %}
+    </ul>
+{% endblock content %}

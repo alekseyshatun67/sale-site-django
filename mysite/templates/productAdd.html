@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %} Главная {% endblock title %}
+{% block header %} Главная {% endblock header %}
+
+{% block content %} 
+    <h2>Добавление товара</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <p>Название товара: <input type="text" name="title" required></p>
+        <select name="category" required>
+            <option value=""> Выберите категорию: </option>
+            {% for category in categories %}
+                <option value="{{ category.id }}">
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <p>Описание: <input type="textarea" name="description" required></p>
+        <p>Цена: <input type="number" name="price" required></p>
+        <p>Картинка: <input type="file" name="image"></p>
+        <button type="submit">Добавить</button>
+    </form>
+{% endblock content %}
